@@ -19,16 +19,16 @@ const Requests = ({ requests, user, setRequests }) => {
   return (
     <div className="requests">
       <h2>Requests</h2>
-      <ul>
+      <ol>
         {requests.map(r => (
           <li key={r.id}>
             <div>
-              {r.text}, location: {r.address} {user && user.id === r.user.id && <button onClick={() => {handleRemove(r.id)}}>remove</button>}
+              {r.text}, location: {r.address} {user && ((user.id === r.user.id) || user.staff) && <button onClick={() => {handleRemove(r.id)}}>remove</button>}
             </div>
           </li>
         ))}
-      </ul>
-      {user && user.staff && <button onClick={handleHelp} disabled={submitting}>{submitting ? 'Thinking...' : 'Help me with deciding'}</button>}
+      </ol>
+      {user && user.staff && <button onClick={handleHelp} disabled={submitting}>{submitting ? 'Thinking...' : 'Help me with deciding which one to address next'}</button>}
       {decision && <p>Decision: {decision}</p>}
     </div>
   )
