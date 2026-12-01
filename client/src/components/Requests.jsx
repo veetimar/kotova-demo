@@ -1,9 +1,19 @@
 import requestsService from '../services/requests'
+import { useState } from 'react'
 
 const Requests = ({ requests, user, setRequests }) => {
+  const [submitting, setSubmitting] = useState(false)
+  const [decision, setDecision] = useState('')
   const handleRemove = async (id) => {
     requestsService.remove(id)
     setRequests(requests.filter(r => r.id !== id))
+  }
+
+  const handleHelp = async () => {
+    setSubmitting(true)
+    const result = await requestsService.decide(requests)
+    setSubmitting(false)
+    setDecision(result)
   }
 
   return (
@@ -18,6 +28,8 @@ const Requests = ({ requests, user, setRequests }) => {
           </li>
         ))}
       </ul>
+      {user && user.staff && <button onClick={handleHelp} disabled={submitting}>{submitting ? 'Thinking...' : 'Help me with deciding'}</button>}
+      {decision && <p>Decision: {decision}</p>}
     </div>
   )
 }

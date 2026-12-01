@@ -36,4 +36,13 @@ router.delete('/:id', userExtractor, async (request, response) => {
   response.status(204).end()
 })
 
+router.post('/decide', userExtractor, async (request, response) => {
+  const user = request.user
+  if (!user.staff) {
+    return response.status(401).json({ error: 'unauthorized' })
+  }
+  
+  const requests = request.body
+  // todo: implement decision logic here
+
 module.exports = router

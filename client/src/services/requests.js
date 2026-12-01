@@ -28,5 +28,10 @@ const remove = id => {
   const config = getConfig()
   return axios.delete(`${baseUrl}/${id}`, config)
 }
+const decide = requests => {
+  const config = getConfig()
+  const response = axios.post(`${baseUrl}/decide`, requests, config)
+  return response.then(response => response.data)
+}
 
-export default { getAll, create, setToken, remove }
+export default { getAll, create, setToken, remove, decide }

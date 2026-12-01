@@ -22,8 +22,18 @@ POST http://localhost:3003/api/users
 Content-Type: application/json
 
 {
-  "username": "jergons",
-  "password": "Jaakon salaisuus"
+  "username": "Käyttäjä",
+  "password": "Salaisuus"
+}
+
+###
+POST http://localhost:3003/api/users
+Content-Type: application/json
+
+{
+  "username": "IsoHerra",
+  "password": "OrganisaationOmistaja",
+  "staff": true
 }
 
 ###
@@ -31,6 +41,6 @@ POST http://localhost:3003/api/login
 Content-Type: application/json
 
 {
-  "username": "jergons",
-  "password": "Jaakon salaisuus"
+  "username": "Käyttäjä",
+  "password": "Salaisuus"
 }
