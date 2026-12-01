@@ -25,10 +25,11 @@ const NewRequest = ({ setRequests }) => {
       <form onSubmit={handleSubmit}>
         <div>
           <label>
-            request
-            <input
+            <textarea
               value={text}
               onChange={event => setText(event.target.value)}
+              rows={5}
+              cols={40}
               minLength={10}
               required
             />
