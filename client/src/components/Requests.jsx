@@ -1,7 +1,7 @@
 import requestsService from '../services/requests'
 import { useState } from 'react'
 
-const Requests = ({ requests, user, setRequests }) => {
+const Requests = ({ requests, user, setRequests, notify }) => {
   const [submitting, setSubmitting] = useState(false)
   const [decision, setDecision] = useState('')
   const handleRemove = async (id) => {
@@ -11,9 +11,14 @@ const Requests = ({ requests, user, setRequests }) => {
 
   const handleHelp = async () => {
     setSubmitting(true)
-    const result = await requestsService.decide(requests)
-    setSubmitting(false)
-    setDecision(result)
+    try {
+      const result = await requestsService.decide(requests)
+      setDecision(result)
+    } catch {
+      notify('OpenAI request failed')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (

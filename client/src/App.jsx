@@ -70,7 +70,7 @@ function App() {
       {user && user.staff && <p>Logged in as staff</p>}
       {user && !user.staff && <p>Logged in as customer</p>}
       <Routes>
-        <Route path='/' element={<Requests requests={requests} user={user} setRequests={setRequests} />} />
+        <Route path='/' element={<Requests requests={requests} user={user} setRequests={setRequests} notify={notify} />} />
         <Route path='new_request' element={<NewRequest setRequests={setRequests} />} />
         <Route path='/login' element={<Login login={handleLogin} />} />
       </Routes>
