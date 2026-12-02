@@ -13,12 +13,14 @@ import {
   Navigation,
   NavLink,
   StatusText,
+  ThemeToggle,
 } from './styled'
 
 function App() {
   const [user, setUser] = useState(null)
   const [requests, setRequests] = useState([])
   const [notification, setNotification] = useState('')
+  const [darkMode, setDarkMode] = useState(false)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -63,12 +65,20 @@ function App() {
   }
 
   return (
-    <AppShell>
+    <AppShell data-theme={darkMode ? 'dark' : 'light'}>
       <Navigation>
         <NavLink to='/'>Home</NavLink>
         {!user && <NavLink to='/login'>Login</NavLink>}
         {user && !user.staff && <NavLink to='/new_request'>Request cleaning</NavLink>}
         {user && <NavButton type='button' onClick={handleLogout}>Logout</NavButton>}
+        <ThemeToggle
+          type="button"
+          onClick={() => setDarkMode(mode => !mode)}
+          aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={darkMode}
+        >
+          <span aria-hidden="true">{darkMode ? '☼' : '☾'}</span>
+        </ThemeToggle>
       </Navigation>
       <Notification text={notification} />
       <MainContent>

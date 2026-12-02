@@ -44,6 +44,112 @@ export const GlobalStyle = createGlobalStyle`
     outline: 3px solid rgba(43, 126, 96, 0.28);
     outline-offset: 3px;
   }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    color: #e6eee8;
+    background: #202b25;
+  }
+
+  [data-theme='dark'] nav {
+    border-color: #435248;
+    background: rgba(48, 60, 52, 0.97);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+  }
+
+  [data-theme='dark'] a {
+    color: #dce7df;
+  }
+
+  [data-theme='dark'] a:hover {
+    color: #e0f3e5;
+    background: #405649;
+  }
+
+  [data-theme='dark'] button {
+    border-color: #5b7763;
+    color: #f3f8f4;
+    background: #477a58;
+    box-shadow: none;
+  }
+
+  [data-theme='dark'] button:hover:not(:disabled) {
+    background: #568c67;
+  }
+
+  [data-theme='dark'] main {
+    color: #e4ece6;
+  }
+
+  [data-theme='dark'] section {
+    border-color: #46564b;
+    color: #e4ece6;
+    background: #303d35;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+  }
+
+  [data-theme='dark'] h2,
+  [data-theme='dark'] section h2 {
+    color: #f5faf6;
+  }
+
+  [data-theme='dark'] li {
+    border-color: #506154;
+    color: #e8efe9;
+    background: #3a493f;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  [data-theme='dark'] li:hover {
+    border-color: #718b74;
+    box-shadow: 0 11px 24px rgba(0, 0, 0, 0.16);
+  }
+
+  [data-theme='dark'] li button {
+    border-color: #79564d;
+    color: #f3d4cc;
+    background: #563a34;
+  }
+
+  [data-theme='dark'] li button:hover {
+    border-color: #a36d5f;
+    color: #fff0ec;
+    background: #69463d;
+  }
+
+  [data-theme='dark'] label {
+    color: #e0e9e2;
+  }
+
+  [data-theme='dark'] input,
+  [data-theme='dark'] textarea {
+    border-color: #506154;
+    color: #f0f5f1;
+    background: #27332d;
+  }
+
+  [data-theme='dark'] input:focus,
+  [data-theme='dark'] textarea:focus {
+    border-color: #80b28c;
+    background: #303d35;
+  }
+
+  [data-theme='dark'] span {
+    color: #d5e1d8;
+  }
+
+  [data-theme='dark'] p {
+    border-color: #5b775e;
+    color: #e3eee4;
+    background: #3b5240;
+  }
+
+  [data-theme='dark'] > div {
+    border-color: #526b55;
+    color: #e3eee4;
+    background: #3b5240;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  }
 `
 
 export const AppShell = styled.div`
@@ -51,11 +157,12 @@ export const AppShell = styled.div`
 `
 
 export const Navigation = styled.nav`
+  position: relative;
   display: flex;
   min-height: 76px;
   align-items: center;
   justify-content: center;
-  padding: 14px 24px;
+  padding: 14px 88px 14px 24px;
   border-bottom: 1px solid rgba(32, 63, 51, 0.08);
   background: rgba(251, 252, 250, 0.82);
   box-shadow: 0 4px 20px rgba(32, 63, 51, 0.025);
@@ -64,8 +171,39 @@ export const Navigation = styled.nav`
 
   @media (max-width: 520px) {
     min-height: 66px;
-    padding: 12px 10px;
+    padding: 12px 62px 12px 10px;
     gap: 3px;
+  }
+`
+
+export const ThemeToggle = styled.button`
+  position: absolute;
+  top: 50%;
+  right: 24px;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid #dce7dd;
+  border-radius: 50%;
+  color: #315f4c;
+  background: #f0f6f0;
+  cursor: pointer;
+  font-size: 19px;
+  transition: color 150ms ease, background 150ms ease, transform 150ms ease;
+
+  &:hover {
+    transform: translateY(-50%) rotate(-8deg);
+    color: #1e654b;
+    background: #e4f0e5;
+  }
+
+  @media (max-width: 520px) {
+    right: 10px;
+    width: 38px;
+    height: 38px;
   }
 `
 
@@ -248,6 +386,16 @@ export const PrimaryButton = styled.button`
 `
 
 export const RequestsPanel = styled.section`
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+
+  [data-theme='dark'] & {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+
   h2 {
     margin: 0 0 22px;
     color: #203d34;
