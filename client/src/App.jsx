@@ -63,7 +63,7 @@ function App() {
       <div className="navigation">
         <Link to='/' style={margin}>Home</Link>
         {!user && <Link to='/login' style={margin}>Login</Link>}
-        {user && <Link to='/new_request' style={margin}>Request cleaning</Link>}
+        {user && !user.staff && <Link to='/new_request' style={margin}>Request cleaning</Link>}
         {user && <button type='button' onClick={handleLogout} style={margin}>Logout</button>}
       </div>
       <Notification text={notification} />
