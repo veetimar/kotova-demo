@@ -1,9 +1,10 @@
 {
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
-    "deploy": "npm install && npm install --prefix client && npm install --prefix server && npm run build --prefix client",
+    "deploy": "npm install && npm install --prefix client && npm install --prefix server && npm install --prefix playwright && npm run build --prefix client",
     "start": "NODE_ENV=production npm start --prefix server",
-    "test": "npm test --prefix client && npm test --prefix server"
+    "test": "npm test --prefix client && npm test --prefix server",
+    "test:e2e": "npm run test --prefix playwright"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
