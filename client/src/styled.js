@@ -267,7 +267,10 @@ export const RequestList = styled.ol`
 `
 
 export const RequestCard = styled.li`
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
   padding: 20px 21px;
   border: 1px solid #e2e9e3;
   border-radius: 15px;
@@ -282,21 +285,41 @@ export const RequestCard = styled.li`
     box-shadow: 0 11px 24px rgba(31, 59, 45, 0.08);
   }
 
-  & > div {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    line-height: 1.65;
-  }
-
   @media (max-width: 520px) {
     padding: 16px;
+    align-items: flex-start;
+    gap: 12px;
+  }
+`
 
-    & > div {
-      align-items: flex-start;
-      gap: 9px;
-    }
+export const RequestDescription = styled.span`
+  min-width: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+`
+
+export const RequestAside = styled.div`
+  display: flex;
+  max-width: 42%;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+
+  @media (max-width: 520px) {
+    max-width: 48%;
+  }
+`
+
+export const RequestLocation = styled.span`
+  color: #647d70;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 520px) {
+    font-size: 12px;
   }
 `
 

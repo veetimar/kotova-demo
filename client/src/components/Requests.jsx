@@ -3,8 +3,11 @@ import { useState } from 'react'
 import {
   DecisionText,
   PageHeading,
+  RequestAside,
   RemoveButton,
   RequestCard,
+  RequestDescription,
+  RequestLocation,
   RequestList,
   RequestsPanel,
   StaffActionButton,
@@ -36,9 +39,11 @@ const Requests = ({ requests, user, setRequests, notify }) => {
       <RequestList>
         {requests.map(r => (
           <RequestCard key={r.id}>
-            <div>
-              {r.text}, location: {r.address} {user && ((user.id === r.user.id) || user.staff) && <RemoveButton onClick={() => {handleRemove(r.id)}}>remove</RemoveButton>}
-            </div>
+            <RequestDescription>{r.text}</RequestDescription>
+            <RequestAside>
+              <RequestLocation>location: {r.address}</RequestLocation>
+              {user && ((user.id === r.user.id) || user.staff) && <RemoveButton onClick={() => {handleRemove(r.id)}}>remove</RemoveButton>}
+            </RequestAside>
           </RequestCard>
         ))}
       </RequestList>
