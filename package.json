@@ -2,7 +2,8 @@
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
     "deploy": "npm install && npm install --prefix client && npm install --prefix server && npm run build --prefix client",
-    "start": "NODE_ENV=production npm start --prefix server"
+    "start": "NODE_ENV=production npm start --prefix server",
+    "test": "npm test --prefix client && npm test --prefix server"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
