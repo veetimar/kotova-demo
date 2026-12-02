@@ -32,7 +32,7 @@ router.delete('/:id', userExtractor, async (request, response) => {
   }
   
   await Request.findByIdAndDelete(requestObj._id)
-  user.requests = user.requests.filter(r => r._id !== requestObj._id)
+  user.requests = user.requests.filter(r => r.toString() !== requestObj._id.toString())
   await user.save()
   response.status(204).end()
 })
