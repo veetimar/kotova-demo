@@ -1,11 +1,19 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route, Link, useNavigate } from 'react-router-dom'
+import { Routes, Route, useNavigate } from 'react-router-dom'
 import requestService from './services/requests'
 import loginService from './services/login'
 import Requests from './components/Requests'
 import NewRequest from './components/NewRequest'
 import Login from './components/Login'
 import Notification from './components/Notification'
+import {
+  AppShell,
+  MainContent,
+  NavButton,
+  Navigation,
+  NavLink,
+  StatusText,
+} from './styled'
 
 function App() {
   const [user, setUser] = useState(null)
@@ -54,27 +62,25 @@ function App() {
     setTimeout(() => setNotification(''), 5000)
   }
 
-  const margin = {
-    margin: 5
-  }
-
   return (
-    <div>
-      <div className="navigation">
-        <Link to='/' style={margin}>Home</Link>
-        {!user && <Link to='/login' style={margin}>Login</Link>}
-        {user && !user.staff && <Link to='/new_request' style={margin}>Request cleaning</Link>}
-        {user && <button type='button' onClick={handleLogout} style={margin}>Logout</button>}
-      </div>
+    <AppShell>
+      <Navigation>
+        <NavLink to='/'>Home</NavLink>
+        {!user && <NavLink to='/login'>Login</NavLink>}
+        {user && !user.staff && <NavLink to='/new_request'>Request cleaning</NavLink>}
+        {user && <NavButton type='button' onClick={handleLogout}>Logout</NavButton>}
+      </Navigation>
       <Notification text={notification} />
-      {user && user.staff && <p>Logged in as staff</p>}
-      {user && !user.staff && <p>Logged in as customer</p>}
-      <Routes>
-        <Route path='/' element={<Requests requests={requests} user={user} setRequests={setRequests} notify={notify} />} />
-        <Route path='new_request' element={<NewRequest setRequests={setRequests} />} />
-        <Route path='/login' element={<Login login={handleLogin} />} />
-      </Routes>
-    </div>
+      <MainContent>
+        {user && user.staff && <StatusText>Logged in as staff</StatusText>}
+        {user && !user.staff && <StatusText>Logged in as customer</StatusText>}
+        <Routes>
+          <Route path='/' element={<Requests requests={requests} user={user} setRequests={setRequests} notify={notify} />} />
+          <Route path='new_request' element={<NewRequest setRequests={setRequests} />} />
+          <Route path='/login' element={<Login login={handleLogin} />} />
+        </Routes>
+      </MainContent>
+    </AppShell>
   )
 }
 

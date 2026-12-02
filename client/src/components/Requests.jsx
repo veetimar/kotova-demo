@@ -1,5 +1,14 @@
 import requestsService from '../services/requests'
 import { useState } from 'react'
+import {
+  DecisionText,
+  PageHeading,
+  RemoveButton,
+  RequestCard,
+  RequestList,
+  RequestsPanel,
+  StaffActionButton,
+} from '../styled'
 
 const Requests = ({ requests, user, setRequests, notify }) => {
   const [submitting, setSubmitting] = useState(false)
@@ -22,20 +31,20 @@ const Requests = ({ requests, user, setRequests, notify }) => {
   }
 
   return (
-    <div className="requests">
-      <h2>Requests</h2>
-      <ol>
+    <RequestsPanel>
+      <PageHeading>Requests</PageHeading>
+      <RequestList>
         {requests.map(r => (
-          <li key={r.id}>
+          <RequestCard key={r.id}>
             <div>
-              {r.text}, location: {r.address} {user && ((user.id === r.user.id) || user.staff) && <button onClick={() => {handleRemove(r.id)}}>remove</button>}
+              {r.text}, location: {r.address} {user && ((user.id === r.user.id) || user.staff) && <RemoveButton onClick={() => {handleRemove(r.id)}}>remove</RemoveButton>}
             </div>
-          </li>
+          </RequestCard>
         ))}
-      </ol>
-      {user && user.staff && <button onClick={handleHelp} disabled={submitting}>{submitting ? 'Thinking...' : 'Help me with deciding which one to address next'}</button>}
-      {decision && <p>Decision: {decision}</p>}
-    </div>
+      </RequestList>
+      {user && user.staff && <StaffActionButton onClick={handleHelp} disabled={submitting}>{submitting ? 'Thinking...' : 'Help me with deciding which one to address next'}</StaffActionButton>}
+      {decision && <DecisionText>Decision: {decision}</DecisionText>}
+    </RequestsPanel>
   )
 }
 

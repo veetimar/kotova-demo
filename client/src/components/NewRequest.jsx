@@ -1,6 +1,16 @@
 import { useState } from 'react'
 import requestService from '../services/requests'
 import { useNavigate } from 'react-router-dom'
+import {
+  FormCard,
+  FormGroup,
+  FormLabel,
+  PageHeading,
+  PagePanel,
+  PrimaryButton,
+  TextAreaField,
+  TextField,
+} from '../styled'
 
 const NewRequest = ({ setRequests }) => {
   const [text, setText] = useState('')
@@ -20,12 +30,12 @@ const NewRequest = ({ setRequests }) => {
   }
 
   return (
-    <div>
-      <h2>New Request</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>
-            <textarea
+    <PagePanel>
+      <PageHeading>New Request</PageHeading>
+      <FormCard onSubmit={handleSubmit}>
+        <FormGroup>
+          <FormLabel>
+            <TextAreaField
               value={text}
               onChange={event => setText(event.target.value)}
               rows={5}
@@ -33,23 +43,23 @@ const NewRequest = ({ setRequests }) => {
               minLength={10}
               required
             />
-          </label>
-        </div>
-        <div>
-          <label>
+          </FormLabel>
+        </FormGroup>
+        <FormGroup>
+          <FormLabel>
             location
-            <input
+            <TextField
               value={location}
               onChange={event => setLocation(event.target.value)}
               required
             />
-          </label>
-        </div>
-        <button type="submit" disabled={submitting}>
+          </FormLabel>
+        </FormGroup>
+        <PrimaryButton type="submit" disabled={submitting}>
           {submitting ? 'Submitting...' : 'Create request'}
-        </button>
-      </form>
-    </div>
+        </PrimaryButton>
+      </FormCard>
+    </PagePanel>
   )
 }
 
